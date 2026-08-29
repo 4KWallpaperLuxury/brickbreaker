@@ -1,494 +1,786 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy — Block Breaker | GUNGSA STUDIO</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#070b18">
+    <meta name="description" content="Privacy Policy for Brick Breaker: Aim & Shoot by GUNGSA STUDIO.">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://4kwallpaperluxury.github.io/brickbreaker/">
+    <title>Privacy Policy | Brick Breaker: Aim &amp; Shoot</title>
     <style>
         :root {
-            --cyan: #00e5ff;
-            --cyan-glow: rgba(0, 229, 255, 0.4);
-            --purple: #d500f9;
-            --purple-glow: rgba(213, 0, 249, 0.3);
-            --bg-deep: #050510;
-            --bg-card: rgba(15, 15, 35, 0.85);
-            --text: #e0e0f0;
-            --text-dim: #8888aa;
+            --background: #070b18;
+            --surface: rgba(15, 23, 46, 0.92);
+            --surface-soft: rgba(22, 32, 61, 0.76);
+            --border: rgba(148, 163, 184, 0.18);
+            --border-strong: rgba(68, 215, 255, 0.34);
+            --text: #f4f7ff;
+            --muted: #b6c2d9;
+            --cyan: #44d7ff;
+            --purple: #b78cff;
+            --green: #75e8bb;
+            --shadow: 0 24px 80px rgba(0, 0, 0, 0.34);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg-deep);
-            color: var(--text);
+            margin: 0;
             min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        /* ====== Animated Background ====== */
-        .bg-grid {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            background-image:
-                linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
-            background-size: 60px 60px;
-            animation: gridScroll 20s linear infinite;
-        }
-
-        @keyframes gridScroll {
-            0% { transform: translateY(0); }
-            100% { transform: translateY(60px); }
-        }
-
-        .bg-orbs {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            overflow: hidden;
-        }
-
-        .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            animation: orbFloat 12s ease-in-out infinite alternate;
-        }
-
-        .orb-1 {
-            width: 400px; height: 400px;
-            background: radial-gradient(circle, var(--cyan-glow), transparent);
-            top: -100px; right: -100px;
-            animation-delay: 0s;
-        }
-
-        .orb-2 {
-            width: 500px; height: 500px;
-            background: radial-gradient(circle, var(--purple-glow), transparent);
-            bottom: -150px; left: -150px;
-            animation-delay: -4s;
-        }
-
-        .orb-3 {
-            width: 300px; height: 300px;
-            background: radial-gradient(circle, rgba(255, 234, 0, 0.15), transparent);
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            animation-delay: -8s;
-        }
-
-        @keyframes orbFloat {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(30px, -40px) scale(1.1); }
-        }
-
-        /* ====== Layout ====== */
-        .container {
-            position: relative;
-            z-index: 1;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 40px 24px 80px;
-        }
-
-        /* ====== Header ====== */
-        .header {
-            text-align: center;
-            margin-bottom: 60px;
-            perspective: 800px;
-        }
-
-        .logo-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            background: var(--bg-card);
-            border: 1px solid rgba(0, 229, 255, 0.2);
-            border-radius: 50px;
-            padding: 10px 24px;
-            margin-bottom: 24px;
-            backdrop-filter: blur(20px);
-        }
-
-        .logo-dot {
-            width: 12px; height: 12px;
-            border-radius: 50%;
-            background: var(--cyan);
-            box-shadow: 0 0 12px var(--cyan), 0 0 30px var(--cyan-glow);
-            animation: pulse 2s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { box-shadow: 0 0 12px var(--cyan), 0 0 30px var(--cyan-glow); }
-            50% { box-shadow: 0 0 20px var(--cyan), 0 0 50px var(--cyan-glow); }
-        }
-
-        .logo-text {
-            font-family: 'Orbitron', monospace;
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--cyan);
-            letter-spacing: 3px;
-            text-transform: uppercase;
-        }
-
-        .header h1 {
-            font-family: 'Orbitron', monospace;
-            font-size: clamp(32px, 6vw, 56px);
-            font-weight: 900;
-            line-height: 1.1;
-            background: linear-gradient(135deg, var(--cyan), var(--purple));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            animation: titleGlow 4s ease-in-out infinite alternate;
-            transform: rotateX(5deg);
-        }
-
-        @keyframes titleGlow {
-            0% { filter: drop-shadow(0 0 20px var(--cyan-glow)); }
-            100% { filter: drop-shadow(0 0 40px var(--purple-glow)); }
-        }
-
-        .header .subtitle {
-            font-size: 16px;
-            color: var(--text-dim);
-            margin-top: 12px;
-            letter-spacing: 1px;
-        }
-
-        .header .app-name {
-            font-family: 'Orbitron', monospace;
-            font-weight: 700;
-            color: var(--cyan);
-        }
-
-        .last-updated {
-            display: inline-block;
-            margin-top: 16px;
-            padding: 6px 16px;
-            border-radius: 20px;
-            background: rgba(0, 229, 255, 0.08);
-            border: 1px solid rgba(0, 229, 255, 0.15);
-            font-size: 13px;
-            color: var(--text-dim);
-        }
-
-        /* ====== Section Cards ====== */
-        .section {
-            background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 20px;
-            padding: 32px;
-            margin-bottom: 24px;
-            backdrop-filter: blur(20px);
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .section::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--cyan), transparent);
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .section:hover {
-            transform: translateY(-4px) scale(1.01);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 30px var(--cyan-glow);
-            border-color: rgba(0, 229, 255, 0.2);
-        }
-
-        .section:hover::before {
-            opacity: 1;
-        }
-
-        .section-number {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 36px; height: 36px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, var(--cyan), var(--purple));
-            font-family: 'Orbitron', monospace;
-            font-weight: 900;
-            font-size: 16px;
-            color: #fff;
-            margin-bottom: 16px;
-            box-shadow: 0 4px 20px var(--cyan-glow);
-        }
-
-        .section h2 {
-            font-family: 'Orbitron', monospace;
-            font-size: 20px;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 12px;
-            letter-spacing: 1px;
-        }
-
-        .section p {
-            font-size: 15px;
-            line-height: 1.8;
-            color: var(--text-dim);
-        }
-
-        .section a {
-            color: var(--cyan);
-            text-decoration: none;
-            border-bottom: 1px dashed rgba(0, 229, 255, 0.4);
-            transition: border-color 0.2s, color 0.2s;
-        }
-
-        .section a:hover {
-            color: #fff;
-            border-bottom-color: var(--cyan);
-        }
-
-        .highlight {
-            background: rgba(0, 229, 255, 0.08);
-            border-left: 3px solid var(--cyan);
-            padding: 16px 20px;
-            border-radius: 0 12px 12px 0;
-            margin: 16px 0;
-        }
-
-        .highlight p {
             color: var(--text);
-            font-weight: 500;
+            background:
+                radial-gradient(circle at 12% 6%, rgba(68, 215, 255, 0.13), transparent 28rem),
+                radial-gradient(circle at 88% 18%, rgba(183, 140, 255, 0.12), transparent 30rem),
+                linear-gradient(180deg, #080d1d 0%, var(--background) 48%, #060914 100%);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.7;
         }
 
-        /* ====== Contact Card ====== */
-        .contact-card {
-            background: linear-gradient(135deg, rgba(0, 229, 255, 0.08), rgba(213, 0, 249, 0.08));
-            border: 1px solid rgba(0, 229, 255, 0.15);
+        body::before {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            content: "";
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: linear-gradient(to bottom, black, transparent 82%);
         }
 
-        .contact-info {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-top: 16px;
-        }
-
-        .contact-row {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .contact-icon {
-            width: 36px; height: 36px;
-            border-radius: 10px;
-            background: rgba(0, 229, 255, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            flex-shrink: 0;
-        }
-
-        .contact-label {
-            font-size: 12px;
-            color: var(--text-dim);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .contact-value {
-            font-size: 15px;
+        a {
             color: var(--cyan);
-            font-weight: 600;
+            text-underline-offset: 0.2em;
         }
 
-        /* ====== Footer ====== */
-        .footer {
-            text-align: center;
-            margin-top: 60px;
-            padding-top: 40px;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        a:hover {
+            color: #a8ecff;
         }
 
-        .footer .company {
-            font-family: 'Orbitron', monospace;
-            font-size: 18px;
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--cyan), var(--purple));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        a:focus-visible {
+            border-radius: 4px;
+            outline: 3px solid var(--cyan);
+            outline-offset: 4px;
+        }
+
+        .skip-link {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            z-index: 10;
+            padding: 10px 14px;
+            color: #06101b;
+            background: var(--cyan);
+            border-radius: 8px;
+            font-weight: 750;
+            transform: translateY(-160%);
+        }
+
+        .skip-link:focus {
+            transform: translateY(0);
+        }
+
+        .page-shell {
+            width: min(100% - 32px, 1080px);
+            margin: 0 auto;
+            padding: 40px 0 80px;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: clamp(30px, 6vw, 64px);
+            background: linear-gradient(145deg, rgba(18, 29, 57, 0.96), rgba(10, 17, 35, 0.94));
+            border: 1px solid var(--border-strong);
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .hero::after {
+            position: absolute;
+            top: -90px;
+            right: -80px;
+            width: 280px;
+            height: 280px;
+            content: "";
+            background: radial-gradient(circle, rgba(68, 215, 255, 0.22), transparent 68%);
+            pointer-events: none;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 28px;
+            color: var(--cyan);
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .brand-mark {
+            width: 11px;
+            height: 11px;
+            background: var(--cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 22px rgba(68, 215, 255, 0.8);
+        }
+
+        h1,
+        h2,
+        h3 {
+            margin-top: 0;
+            line-height: 1.25;
+        }
+
+        h1 {
+            max-width: 820px;
+            margin-bottom: 18px;
+            font-size: clamp(2.2rem, 6.6vw, 4.65rem);
+            letter-spacing: -0.045em;
+        }
+
+        h1 span {
+            display: block;
+            color: transparent;
+            background: linear-gradient(90deg, var(--cyan), var(--purple));
             background-clip: text;
+            -webkit-background-clip: text;
         }
 
-        .footer p {
-            color: var(--text-dim);
-            font-size: 13px;
-            margin-top: 8px;
+        .hero-intro {
+            max-width: 760px;
+            margin: 0;
+            color: var(--muted);
+            font-size: clamp(1rem, 2.2vw, 1.15rem);
         }
 
-        /* ====== Responsive ====== */
-        @media (max-width: 600px) {
-            .container { padding: 24px 16px 60px; }
-            .section { padding: 24px 20px; }
-            .section h2 { font-size: 17px; }
+        .meta-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 28px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .meta-list li {
+            padding: 8px 12px;
+            color: #dce6f8;
+            background: rgba(255, 255, 255, 0.055);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            font-size: 0.86rem;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(220px, 0.32fr) minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+            margin-top: 28px;
+        }
+
+        .toc {
+            position: sticky;
+            top: 20px;
+            padding: 22px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: 0 16px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .toc h2 {
+            margin-bottom: 12px;
+            color: var(--text);
+            font-size: 0.84rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .toc ol {
+            display: grid;
+            gap: 6px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .toc a {
+            display: block;
+            padding: 7px 9px;
+            color: var(--muted);
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .toc a:hover {
+            color: var(--text);
+            background: rgba(68, 215, 255, 0.07);
+        }
+
+        main {
+            display: grid;
+            gap: 18px;
+            min-width: 0;
+        }
+
+        .card {
+            padding: clamp(24px, 4vw, 38px);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: 0 14px 44px rgba(0, 0, 0, 0.16);
+        }
+
+        .card h2 {
+            margin-bottom: 16px;
+            font-size: clamp(1.35rem, 3vw, 1.8rem);
+            letter-spacing: -0.02em;
+        }
+
+        .card h3 {
+            margin: 24px 0 8px;
+            color: #dce8fb;
+            font-size: 1.04rem;
+        }
+
+        .card p,
+        .card li {
+            color: var(--muted);
+        }
+
+        .card p:last-child,
+        .card ul:last-child {
+            margin-bottom: 0;
+        }
+
+        .card ul {
+            display: grid;
+            gap: 8px;
+            padding-left: 1.2rem;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 10px;
+            color: var(--cyan);
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .summary-item {
+            padding: 18px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .summary-item strong {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+
+        .summary-item span {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .notice {
+            margin-top: 18px;
+            padding: 16px 18px;
+            color: #d8fff1;
+            background: rgba(117, 232, 187, 0.08);
+            border: 1px solid rgba(117, 232, 187, 0.25);
+            border-left: 4px solid var(--green);
+            border-radius: 12px;
+        }
+
+        .provider-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .provider {
+            padding: 17px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .provider strong {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text);
+        }
+
+        .provider p {
+            margin: 0 0 7px;
+            font-size: 0.9rem;
+        }
+
+        .contact-card {
+            background:
+                linear-gradient(140deg, rgba(68, 215, 255, 0.09), rgba(183, 140, 255, 0.08)),
+                var(--surface);
+            border-color: var(--border-strong);
+        }
+
+        .contact-details {
+            display: grid;
+            gap: 9px;
+            margin: 20px 0 0;
+            padding: 18px;
+            background: rgba(3, 8, 20, 0.38);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .contact-details div {
+            display: grid;
+            grid-template-columns: 130px minmax(0, 1fr);
+            gap: 14px;
+        }
+
+        .contact-details dt {
+            color: var(--muted);
+        }
+
+        .contact-details dd {
+            margin: 0;
+            overflow-wrap: anywhere;
+            color: var(--text);
+            font-weight: 650;
+        }
+
+        footer {
+            padding: 32px 4px 0;
+            color: var(--muted);
+            text-align: center;
+            font-size: 0.88rem;
+        }
+
+        footer strong {
+            color: var(--text);
+        }
+
+        @media (max-width: 820px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .toc {
+                position: static;
+            }
+
+            .toc ol {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 580px) {
+            .page-shell {
+                width: min(100% - 20px, 1080px);
+                padding-top: 10px;
+            }
+
+            .hero {
+                border-radius: 18px;
+            }
+
+            .summary-grid,
+            .provider-list,
+            .toc ol {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-details div {
+                grid-template-columns: 1fr;
+                gap: 2px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        @media print {
+            :root {
+                color-scheme: light;
+            }
+
+            body {
+                color: #182033;
+                background: #fff;
+            }
+
+            body::before,
+            .toc {
+                display: none;
+            }
+
+            .page-shell {
+                width: 100%;
+                padding: 0;
+            }
+
+            .hero,
+            .card {
+                color: #182033;
+                background: #fff;
+                border: 1px solid #d6dce8;
+                box-shadow: none;
+                break-inside: avoid;
+            }
+
+            .layout {
+                display: block;
+            }
+
+            .card {
+                margin-top: 12px;
+            }
+
+            .card p,
+            .card li,
+            .hero-intro,
+            .summary-item span,
+            footer {
+                color: #34405a;
+            }
         }
     </style>
 </head>
 <body>
-    <!-- Animated Background -->
-    <div class="bg-grid"></div>
-    <div class="bg-orbs">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
-    </div>
+    <a class="skip-link" href="#policy">Skip to the privacy policy</a>
 
-    <div class="container">
-        <!-- Header -->
-        <header class="header">
-            <div class="logo-badge">
-                <div class="logo-dot"></div>
-                <span class="logo-text">GUNGSA STUDIO</span>
-            </div>
-            <h1>Privacy Policy</h1>
-            <p class="subtitle">For <span class="app-name">Block Breaker</span></p>
-            <span class="last-updated">Last updated: March 14, 2026</span>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="brand"><span class="brand-mark" aria-hidden="true"></span>GUNGSA STUDIO</div>
+            <h1>Privacy Policy <span>Brick Breaker: Aim &amp; Shoot</span></h1>
+            <p class="hero-intro">
+                This policy explains what information the Android game processes, why it is used,
+                which service providers are involved, and the choices available to players.
+            </p>
+            <ul class="meta-list">
+                <li>Last updated: August 29, 2026</li>
+                <li>Android package: com.zerivonlabs.brickbreaker</li>
+                <li>Publisher: GUNGSA STUDIO</li>
+            </ul>
         </header>
 
-        <!-- Section 1 -->
-        <div class="section">
-            <div class="section-number">1</div>
-            <h2>Information We Collect</h2>
-            <p>
-                Block Breaker ("the App") by <strong>GUNGSA STUDIO</strong> prioritizes your privacy. We do not collect, store, 
-                or transmit any personally identifiable information (PII) such as your real name, email, phone number, or social media accounts. 
-                The core gameplay operates offline, while online features utilize anonymous identifiers.
-            </p>
-            <div class="highlight">
-                <p>🔒 We collect zero personally identifiable data. Your privacy is fully protected.</p>
-            </div>
-        </div>
+        <div class="layout">
+            <nav class="toc" aria-label="Privacy policy contents">
+                <h2>Contents</h2>
+                <ol>
+                    <li><a href="#overview">1. Overview</a></li>
+                    <li><a href="#data">2. Information processed</a></li>
+                    <li><a href="#uses">3. How information is used</a></li>
+                    <li><a href="#ads">4. Advertising and consent</a></li>
+                    <li><a href="#providers">5. Service providers</a></li>
+                    <li><a href="#storage">6. Storage and retention</a></li>
+                    <li><a href="#rights">7. Your choices and rights</a></li>
+                    <li><a href="#children">8. Children's privacy</a></li>
+                    <li><a href="#security">9. Security and transfers</a></li>
+                    <li><a href="#changes">10. Policy changes</a></li>
+                    <li><a href="#contact">11. Contact</a></li>
+                </ol>
+            </nav>
 
-        <!-- Section 2 -->
-        <div class="section">
-            <div class="section-number">2</div>
-            <h2>Online Features & Data Usage</h2>
-            <p>
-                To enhance your experience, the App utilizes the following online functionalities:
-            </p>
-            <ul style="list-style: none; padding-top: 12px; color: var(--text-dim); line-height: 1.8;">
-                <li style="margin-bottom: 8px;"><strong>🎮 Leaderboards:</strong> We use Anonymous Login to provide competitive rankings. When you participate, a random identifier is created. Only your highest score and a generic placeholder name are stored on our secure servers.</li>
-                <li style="margin-bottom: 8px;"><strong>⚙️ Remote Configuration:</strong> The game occasionally connects to our servers to fetch minor parameter adjustments (e.g., gameplay balance, ball speed). This process transmits no personal data from your device.</li>
-                <li><strong>🛠️ Crash Diagnostics:</strong> To improve app stability, we automatically collect anonymous crash reports. These logs only contain the device state (OS version, model, stack trace) at the time of the crash.</li>
-            </ul>
-        </div>
-
-        <!-- Section 3 -->
-        <div class="section">
-            <div class="section-number">3</div>
-            <h2>Local Data Storage</h2>
-            <p>
-                Your immediate game progress — including current score, level, and ball count — is saved locally on your 
-                device. This cached data never leaves your device and is automatically deleted when the app is uninstalled.
-            </p>
-        </div>
-
-        <!-- Section 4 -->
-        <div class="section">
-            <div class="section-number">4</div>
-            <h2>Third-Party Services</h2>
-            <p>
-                This app uses trusted third-party services to power its online features. These services have their own Privacy Policies:
-            </p>
-            <ul style="list-style: none; padding-top: 12px; color: var(--text-dim); line-height: 1.8;">
-                <li>• Google Play Services</li>
-                <li>• Firebase Crashlytics & Analytics</li>
-                <li>• Firebase Remote Config & Firestore</li>
-            </ul>
-            <p style="margin-top: 12px;">
-                Learn more about Google's and Firebase's privacy practices at 
-                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a> and 
-                <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">firebase.google.com/support/privacy</a>.
-            </p>
-        </div>
-
-        <!-- Section 5 -->
-        <div class="section">
-            <div class="section-number">5</div>
-            <h2>Advertising</h2>
-            <p>
-                This app does not display any advertisements and does not use any advertising SDKs 
-                or tracking frameworks.
-            </p>
-        </div>
-
-        <!-- Section 6 -->
-        <div class="section">
-            <div class="section-number">6</div>
-            <h2>Children's Privacy</h2>
-            <p>
-                This game is suitable for all ages. We do not knowingly collect personal information 
-                from children. As no personal data is collected, the app complies with 
-                <strong>COPPA</strong> (Children's Online Privacy Protection Act).
-            </p>
-        </div>
-
-        <!-- Section 6 -->
-        <div class="section">
-            <div class="section-number">6</div>
-            <h2>Changes to This Policy</h2>
-            <p>
-                We may update this Privacy Policy from time to time. Any changes will be reflected in 
-                the app update and the "Last updated" date at the top of this page will be revised. 
-                We encourage you to review this page periodically for any changes.
-            </p>
-        </div>
-
-        <!-- Section 7: Contact -->
-        <div class="section contact-card">
-            <div class="section-number">7</div>
-            <h2>Contact Us</h2>
-            <p>
-                If you have any questions or concerns about this Privacy Policy, please reach out to us:
-            </p>
-            <div class="contact-info">
-                <div class="contact-row">
-                    <div class="contact-icon">🏢</div>
-                    <div>
-                        <div class="contact-label">Company</div>
-                        <div class="contact-value">GUNGSA STUDIO</div>
-                    </div>
-                </div>
-                <div class="contact-row">
-                    <div class="contact-icon">✉️</div>
-                    <div>
-                        <div class="contact-label">Email</div>
-                        <div class="contact-value">
-                            <a href="mailto:Bookingforjob.dev@gmail.com" style="border:none;">Bookingforjob.dev@gmail.com</a>
+            <main id="policy">
+                <section class="card" id="overview">
+                    <span class="eyebrow">Section 1</span>
+                    <h2>Overview</h2>
+                    <p>
+                        This Privacy Policy applies to <strong>Brick Breaker: Aim &amp; Shoot</strong>
+                        (the “App”), published by GUNGSA STUDIO. Core gameplay can be used offline,
+                        while optional and supporting features—such as sign-in, leaderboards,
+                        configuration, diagnostics, notifications, analytics, and advertising—use
+                        online services.
+                    </p>
+                    <p>
+                        GUNGSA STUDIO determines how information is used for the App. Third-party
+                        providers may also process information under their own privacy policies.
+                        The exact information available to a provider can depend on your device,
+                        region, settings, consent choices, and use of the App.
+                    </p>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <strong>Offline play</strong>
+                            <span>Game progress and settings are primarily stored on the device.</span>
+                        </div>
+                        <div class="summary-item">
+                            <strong>Optional account</strong>
+                            <span>Firebase anonymous authentication or Google Sign-In may be used.</span>
+                        </div>
+                        <div class="summary-item">
+                            <strong>Online services</strong>
+                            <span>Firebase supports rankings, stability, configuration, and analytics.</span>
+                        </div>
+                        <div class="summary-item">
+                            <strong>Advertising</strong>
+                            <span>Ads are delivered by Google AdMob and may include Unity Ads mediation.</span>
                         </div>
                     </div>
-                </div>
-            </div>
+                </section>
+
+                <section class="card" id="data">
+                    <span class="eyebrow">Section 2</span>
+                    <h2>Information we process</h2>
+
+                    <h3>Account and profile information</h3>
+                    <ul>
+                        <li>A Firebase user identifier for anonymous or Google-authenticated accounts.</li>
+                        <li>Your Google display name and email address when you choose Google Sign-In.</li>
+                        <li>A player display name and a country flag derived from the device locale when you set a leaderboard name.</li>
+                    </ul>
+
+                    <h3>Leaderboard and gameplay information</h3>
+                    <ul>
+                        <li>Firebase user ID, or an Android device identifier as a fallback for a guest entry.</li>
+                        <li>Leaderboard display name, high score, level, timestamp, platform, and guest status.</li>
+                        <li>Local game progress, settings, high scores, ad-watch counters, and temporary unlock state.</li>
+                    </ul>
+
+                    <h3>App, device, and diagnostic information</h3>
+                    <ul>
+                        <li>App events and interactions, app version, device model, operating-system information, and performance measurements.</li>
+                        <li>Crash reports, stack traces, and diagnostic state used to investigate stability problems.</li>
+                        <li>A Firebase Cloud Messaging registration token may be generated to support notifications. The current App does not upload that token to a separate GUNGSA STUDIO server.</li>
+                        <li>Network status and related technical signals needed to connect to online services and request ads.</li>
+                    </ul>
+
+                    <h3>Advertising information</h3>
+                    <ul>
+                        <li>Advertising identifiers, IP address, device and app information, consent signals, ad requests, impressions, clicks, paid-event data, and interactions with ads.</li>
+                        <li>Approximate location may be inferred from IP address or network signals. The App does not request Android precise-location permission.</li>
+                    </ul>
+                </section>
+
+                <section class="card" id="uses">
+                    <span class="eyebrow">Section 3</span>
+                    <h2>How information is used</h2>
+                    <p>Information is processed to:</p>
+                    <ul>
+                        <li>provide account sign-in, player profiles, cloud leaderboards, and score synchronization;</li>
+                        <li>save progress and preferences, operate game features, and restore eligible backed-up data;</li>
+                        <li>deliver notifications and retrieve remote configuration;</li>
+                        <li>measure usage, diagnose crashes, monitor performance, prevent fraud and abuse, and improve the App;</li>
+                        <li>request, display, measure, secure, and report advertising; and</li>
+                        <li>comply with legal obligations and enforce applicable policies.</li>
+                    </ul>
+                    <p>
+                        Where applicable, processing may rely on your consent, performance of the
+                        service you request, legitimate interests in operating and securing the App,
+                        or compliance with legal obligations. You may withdraw consent where the
+                        processing is based on consent, subject to applicable law.
+                    </p>
+                </section>
+
+                <section class="card" id="ads">
+                    <span class="eyebrow">Section 4</span>
+                    <h2>Advertising and consent</h2>
+                    <p>
+                        The App displays banner, interstitial, app-open, and rewarded advertisements
+                        through <strong>Google AdMob</strong>. <strong>Unity Ads</strong> may provide
+                        eligible ads through AdMob mediation. Rewarded ads are optional and grant the
+                        described in-game benefit only after the advertising SDK reports that the
+                        reward was earned.
+                    </p>
+                    <p>
+                        Where required, the App uses Google’s User Messaging Platform (UMP) to request
+                        and store consent choices before advertising requests are made. Depending on
+                        your region and choices, providers may serve personalized, non-personalized,
+                        or limited ads. Consent choices can also affect measurement and analytics.
+                    </p>
+                    <div class="notice">
+                        When required for your region, open <strong>Settings → Manage Privacy Options</strong>
+                        in the App to review or change your consent choices. You can also manage or reset
+                        the advertising identifier through your Android device settings.
+                    </div>
+                    <p>
+                        GUNGSA STUDIO does not sell personal information for money. Advertising-related
+                        transfers may nevertheless be treated as a “sale,” “sharing,” or targeted
+                        advertising under some privacy laws. Where applicable, you may use the privacy
+                        controls described above or contact us to exercise an opt-out right.
+                    </p>
+                </section>
+
+                <section class="card" id="providers">
+                    <span class="eyebrow">Section 5</span>
+                    <h2>Service providers and disclosures</h2>
+                    <p>
+                        Information may be disclosed to providers that operate features on our behalf,
+                        respond to legal requirements, protect users and the App, or complete a business
+                        transition. Providers process information according to their terms, settings,
+                        and privacy policies.
+                    </p>
+                    <div class="provider-list">
+                        <div class="provider">
+                            <strong>Google Play Services and Google Sign-In</strong>
+                            <p>Authentication and Android platform services.</p>
+                            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>
+                        </div>
+                        <div class="provider">
+                            <strong>Google Firebase</strong>
+                            <p>Authentication, Firestore, Analytics, Crashlytics, Performance Monitoring, Remote Config, and Cloud Messaging.</p>
+                            <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase privacy information</a>
+                        </div>
+                        <div class="provider">
+                            <strong>Google AdMob and UMP</strong>
+                            <p>Advertising delivery, mediation, consent, measurement, and fraud prevention.</p>
+                            <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">How Google uses data for ads</a>
+                        </div>
+                        <div class="provider">
+                            <strong>Unity Ads</strong>
+                            <p>Advertising demand made available through Google AdMob mediation.</p>
+                            <a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Unity Privacy Policy</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card" id="storage">
+                    <span class="eyebrow">Section 6</span>
+                    <h2>Storage and retention</h2>
+                    <ul>
+                        <li>Game progress, preferences, counters, and temporary state are stored locally using Android app storage.</li>
+                        <li>Android backup may copy eligible local data according to your device and Google account settings.</li>
+                        <li>Uninstalling the App normally removes local app data, but it does not necessarily delete cloud leaderboard records, account data, provider records, or previously created backups.</li>
+                        <li>Leaderboard and account information may be retained while needed to provide rankings, maintain integrity, resolve disputes, comply with law, or until a valid deletion request is completed.</li>
+                        <li>Analytics, diagnostics, advertising, and consent records are retained according to the applicable provider’s settings and retention policies.</li>
+                    </ul>
+                </section>
+
+                <section class="card" id="rights">
+                    <span class="eyebrow">Section 7</span>
+                    <h2>Your choices and privacy rights</h2>
+                    <p>Depending on your location, you may have rights to:</p>
+                    <ul>
+                        <li>request access to, correction of, or deletion of personal information;</li>
+                        <li>object to or restrict certain processing;</li>
+                        <li>withdraw consent or change advertising privacy choices;</li>
+                        <li>request a portable copy of certain information;</li>
+                        <li>opt out of certain sharing or targeted advertising; and</li>
+                        <li>lodge a complaint with a competent data-protection authority.</li>
+                    </ul>
+                    <p>
+                        Signing out of the App does not automatically delete Firebase, leaderboard,
+                        analytics, advertising, or backup data. To submit a privacy or deletion request,
+                        email us using the contact details below and identify the App and the account or
+                        leaderboard entry involved. We may request reasonable information to verify the
+                        request and protect other players’ data.
+                    </p>
+                    <p>
+                        You may also control notifications through Android settings, manage your Google
+                        account through Google, and clear local App data through Android settings.
+                    </p>
+                </section>
+
+                <section class="card" id="children">
+                    <span class="eyebrow">Section 8</span>
+                    <h2>Children’s privacy</h2>
+                    <p>
+                        The App is offered as a general-audience game and is not directed specifically
+                        to children. The App does not independently verify a player’s age. We do not
+                        knowingly request that children provide personal information directly to
+                        GUNGSA STUDIO. Advertising and age-related settings are configured through the
+                        applicable app-store, consent, and advertising platforms.
+                    </p>
+                    <p>
+                        If you are a parent or guardian and believe a child has provided personal
+                        information through the App, contact us so that we can review and, where
+                        appropriate, delete or restrict the information.
+                    </p>
+                </section>
+
+                <section class="card" id="security">
+                    <span class="eyebrow">Section 9</span>
+                    <h2>Security and international transfers</h2>
+                    <p>
+                        We use reasonable technical and organizational measures intended to protect
+                        information. No storage or transmission method is completely secure, so we
+                        cannot guarantee absolute security.
+                    </p>
+                    <p>
+                        The App’s providers operate internationally. Information may therefore be
+                        processed in countries other than the one where you live. Providers are
+                        responsible for using applicable safeguards for their processing and transfers.
+                    </p>
+                    <p>
+                        This policy page contains no analytics scripts or advertising code. The hosting
+                        provider may still process ordinary server logs when the page is requested.
+                    </p>
+                </section>
+
+                <section class="card" id="changes">
+                    <span class="eyebrow">Section 10</span>
+                    <h2>Changes to this policy</h2>
+                    <p>
+                        We may update this Privacy Policy when the App, service providers, or legal
+                        requirements change. The “Last updated” date will identify the current version.
+                        Material changes may also be communicated through the App or store listing when
+                        appropriate.
+                    </p>
+                </section>
+
+                <section class="card contact-card" id="contact">
+                    <span class="eyebrow">Section 11</span>
+                    <h2>Contact us</h2>
+                    <p>
+                        Contact GUNGSA STUDIO with questions, privacy requests, or deletion requests.
+                        Please include “Brick Breaker Privacy Request” in the subject line.
+                    </p>
+                    <dl class="contact-details">
+                        <div>
+                            <dt>Publisher</dt>
+                            <dd>GUNGSA STUDIO</dd>
+                        </div>
+                        <div>
+                            <dt>Application</dt>
+                            <dd>Brick Breaker: Aim &amp; Shoot</dd>
+                        </div>
+                        <div>
+                            <dt>Package</dt>
+                            <dd>com.zerivonlabs.brickbreaker</dd>
+                        </div>
+                        <div>
+                            <dt>Email</dt>
+                            <dd><a href="mailto:Bookingforjob.dev@gmail.com?subject=Brick%20Breaker%20Privacy%20Request">Bookingforjob.dev@gmail.com</a></dd>
+                        </div>
+                    </dl>
+                </section>
+            </main>
         </div>
 
-        <!-- Footer -->
-        <footer class="footer">
-            <div class="company">GUNGSA STUDIO</div>
-            <p>© 2026 GUNGSA STUDIO. All rights reserved.</p>
+        <footer>
+            <strong>GUNGSA STUDIO</strong><br>
+            © 2026 GUNGSA STUDIO. All rights reserved.
         </footer>
     </div>
 </body>
